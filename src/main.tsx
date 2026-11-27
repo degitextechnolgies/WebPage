@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Float, Sparkles, MeshTransmissionMaterial, Environment } from '@react-three/drei'
 import * as THREE from 'three'
 import { ArrowUpRight, ArrowRight, ArrowDown, Play, Globe, Zap, Plus } from 'lucide-react'
+import { ProjectsSection } from './ProjectsSection'
 import './style.css'
 
 // ============================================================================
@@ -699,6 +700,7 @@ export function App() {
         </div>
         <StatsStrip />
         <AboutSection />
+        <ProjectsSection />
         <ServicesSection />
         <ContactAndFooter />
       </main>
