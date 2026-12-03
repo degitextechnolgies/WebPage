@@ -4,13 +4,136 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Degitex — Digital Engineering Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Degitex — Digital Engineering Studio | Custom Software, AI &amp; Web</title>
+    <meta
+      name="description"
+      content="Degitex is a digital engineering studio building custom software, AI automation, WebGL 3D experiences, IoT systems, and high-performance web &amp; mobile products."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Degitex Engineering Team" />
+    <link rel="canonical" href="https://degitex.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://degitex.com/" />
+    <meta property="og:title" content="Degitex — Digital Engineering Studio" />
+    <meta
+      property="og:description"
+      content="We engineer bespoke web, mobile, IoT, and intelligent AI systems that automate tasks, accelerate delivery, and scale your business."
+    />
+    <meta property="og:site_name" content="Degitex" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Degitex — Digital Engineering Studio" />
+    <meta
+      name="twitter:description"
+      content="Custom software development, AI automation, WebGL 3D, and cloud architecture by Degitex."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Organization, WebSite, BreadcrumbList, FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://degitex.com/#organization",
+            "name": "Degitex",
+            "url": "https://degitex.com/",
+            "email": "hello@degitex.com",
+            "telephone": "+1-999-888-7766",
+            "description": "Digital engineering studio specializing in custom software, AI automation, WebGL 3D, IoT, and robotics."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://degitex.com/#website",
+            "url": "https://degitex.com/",
+            "name": "Degitex — Digital Engineering Studio",
+            "publisher": { "@id": "https://degitex.com/#organization" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://degitex.com/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://degitex.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Portfolio & Engineering Archive",
+                "item": "https://degitex.com/#projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Services",
+                "item": "https://degitex.com/#services"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "FAQ",
+                "item": "https://degitex.com/#faq"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://degitex.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What services does Degitex provide?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Degitex engineers custom software and distributed web platforms, AI and intelligent automation pipelines, mobile applications, interactive 3D WebGL experiences, and resilient cloud architecture."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What types of projects has Degitex built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our engineering archive spans 37+ builds across AI and computer vision, full-stack software and web applications, IoT hardware systems, and robotics."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I start a project with Degitex?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can reach our engineering team using the contact form on this page or by emailing hello@degitex.com. A senior engineer responds within 24 hours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Degitex build both software and hardware/IoT prototypes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Alongside web, mobile, and cloud software, Degitex develops embedded IoT systems, ESP32/microcontroller integrations, computer vision pipelines, and robotics prototypes."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
