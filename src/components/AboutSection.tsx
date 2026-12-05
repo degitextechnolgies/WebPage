@@ -6,16 +6,16 @@ import abhishekPhoto from '../assets/abhishek-mc.jpg'
 
 const TEAM_MEMBERS = [
   {
-    name: 'Deekshith Bharadwaj',
-    role: 'DEVELOPMENT TEAM',
-    photo: deekshithPhoto,
-    bio: 'Core engineering & product development across full-stack web platforms, interactive 3D interfaces, applied AI systems, and hardware-integrated prototypes.',
-  },
-  {
     name: 'Abhishek MC',
     role: 'DEVELOPMENT TEAM',
     photo: abhishekPhoto,
     bio: 'Software engineering, system architecture, and creative technology development across web applications, AI workflows, and embedded solutions.',
+  },
+  {
+    name: 'Deekshith Bharadwaj',
+    role: 'DEVELOPMENT TEAM',
+    photo: deekshithPhoto,
+    bio: 'Core engineering & product development across full-stack web platforms, interactive 3D interfaces, applied AI systems, and hardware-integrated prototypes.',
   },
 ]
 
