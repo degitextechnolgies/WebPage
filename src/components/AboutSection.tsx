@@ -2,6 +2,22 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import deekshithPhoto from '../assets/deekshith-bharadwaj.jpg'
+import abhishekPhoto from '../assets/abhishek-mc.jpg'
+
+const TEAM_MEMBERS = [
+  {
+    name: 'Deekshith Bharadwaj',
+    role: 'DEVELOPMENT TEAM',
+    photo: deekshithPhoto,
+    bio: 'Core engineering & product development across full-stack web platforms, interactive 3D interfaces, applied AI systems, and hardware-integrated prototypes.',
+  },
+  {
+    name: 'Abhishek MC',
+    role: 'DEVELOPMENT TEAM',
+    photo: abhishekPhoto,
+    bio: 'Software engineering, system architecture, and creative technology development across web applications, AI workflows, and embedded solutions.',
+  },
+]
 
 interface AboutSectionProps {
   onNavigate: (id: string) => void
@@ -154,30 +170,36 @@ export function AboutSection({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-slate-300 bg-[#07080C] p-6 text-[#F8FAFC] sm:p-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="group relative aspect-square overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0B0D13]">
-                <img
-                  src={deekshithPhoto}
-                  alt="Deekshith Bharadwaj — Development Team"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-              </div>
-            </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {TEAM_MEMBERS.map((member) => (
+              <div
+                key={member.name}
+                className="group flex flex-col gap-6 overflow-hidden rounded-3xl border border-slate-300 bg-[#07080C] p-6 text-[#F8FAFC] sm:flex-row sm:items-center sm:p-7"
+              >
+                <div className="w-full shrink-0 sm:w-44">
+                  <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0B0D13]">
+                    <img
+                      src={member.photo}
+                      alt={`${member.name} — ${member.role}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
 
-            <div className="flex flex-col gap-4 lg:col-span-8 lg:pl-4">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3.5 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8]">
-                DEVELOPMENT TEAM
-              </span>
-              <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F8FAFC] sm:text-5xl">
-                Deekshith Bharadwaj
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Core engineering &amp; product development across full-stack web platforms,
-                interactive 3D interfaces, applied AI systems, and hardware-integrated prototypes.
-              </p>
-            </div>
+                <div className="flex flex-col gap-3">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#38BDF8]">
+                    {member.role}
+                  </span>
+                  <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F8FAFC] sm:text-3xl">
+                    {member.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-300">
+                    {member.bio}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
