@@ -193,20 +193,6 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React', 'Three.js', 'Node.js', 'Cloudflare', 'Supabase'],
   },
   {
-    id: 'mirrormaster',
-    number: '12',
-    title: 'MirrorMaster',
-    category: 'Software & Web',
-    status: 'Active Dev',
-    featured: true,
-    highlight: 'Cross-Device Desktop Mirroring',
-    summary:
-      'Windows screen-mirroring desktop application supporting iPhone, iPad, and Android over USB, Wi-Fi, and AirPlay with recording.',
-    details:
-      'Desktop engineering project focused on low-latency screen casting, multi-device session management, USB/Wi-Fi transport, AirPlay receiver concepts, and local video recording.',
-    techStack: ['Windows', 'USB / Wi-Fi', 'AirPlay', 'Screen Recording', 'Desktop'],
-  },
-  {
     id: 'taskpilot-ai',
     number: '13',
     title: 'TaskPilot AI',
