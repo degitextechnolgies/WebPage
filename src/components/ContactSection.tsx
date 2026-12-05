@@ -56,7 +56,7 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
 
     const endpoint =
       (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
-      'https://formsubmit.co/ajax/hello@degitex.in'
+      'https://formsubmit.co/ajax/degitextechnolgies@gmail.com'
 
     try {
       const res = await fetch(endpoint, {
@@ -89,7 +89,7 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
     } catch {
       setStatus('error')
       setFeedback(
-        'Could not reach the mail relay right now. You can email hello@degitex.in directly below.'
+        'Could not reach the mail relay right now. You can email degitextechnolgies@gmail.com directly below.'
       )
       onAccentShift('#64748B')
     }
@@ -128,12 +128,12 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
                   DIRECT CHANNEL
                 </span>
                 <a
-                  href="mailto:hello@degitex.in"
+                  href="mailto:degitextechnolgies@gmail.com"
                   data-cursor="EMAIL"
-                  className="mt-2 flex items-center gap-3 font-grotesk text-xl font-bold text-[#F8FAFC] transition hover:text-[#38BDF8] sm:text-2xl"
+                  className="mt-2 flex items-center gap-3 font-grotesk text-lg font-bold text-[#F8FAFC] transition hover:text-[#38BDF8] sm:text-xl break-all"
                 >
-                  <Mail size={20} className="text-[#38BDF8]" />
-                  hello@degitex.in
+                  <Mail size={20} className="shrink-0 text-[#38BDF8]" />
+                  degitextechnolgies@gmail.com
                 </a>
                 <p className="mt-3 font-mono-tech text-xs text-white/50">
                   https://degitex.in // Worldwide Remote
@@ -279,12 +279,15 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
               </MagneticButton>
 
               <a
-                href={`mailto:hello@degitex.in?subject=${encodeURIComponent(
+                href={`mailto:degitextechnolgies@gmail.com?subject=${encodeURIComponent(
                   `Project Inquiry: ${category}`
+                )}&body=${encodeURIComponent(
+                  `Name: ${name || ''}\nPhone: ${phone || ''}\nCategory: ${category}\n\n${message || ''}`
                 )}`}
-                className="font-mono-tech text-xs uppercase tracking-[0.18em] text-white/55 underline underline-offset-4 hover:text-white"
+                data-cursor="EMAIL"
+                className="font-mono-tech text-xs uppercase tracking-[0.18em] text-slate-300 underline underline-offset-4 hover:text-[#38BDF8]"
               >
-                Or open mail client
+                Send directly via email
               </a>
             </div>
           </form>

@@ -179,7 +179,12 @@ export function Navbar({ onNavigate, activeSection, scrollPercent }: NavbarProps
 
             <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 font-mono-tech text-xs text-white/50">
               <span>DEGITEX.IN // CREATIVE TECHNOLOGY STUDIO</span>
-              <span>HELLO@DEGITEX.IN</span>
+              <a
+                href="mailto:degitextechnolgies@gmail.com"
+                className="transition hover:text-[#38BDF8]"
+              >
+                DEGITEXTECHNOLGIES@GMAIL.COM
+              </a>
             </div>
           </motion.nav>
         )}
