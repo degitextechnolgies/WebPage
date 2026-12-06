@@ -12,6 +12,10 @@ create table if not exists public.inquiries (
 
 alter table public.inquiries enable row level security;
 
+-- Grant table insert permissions to anon & authenticated roles
+grant usage on schema public to anon, authenticated;
+grant insert on table public.inquiries to anon, authenticated;
+
 -- Allow website visitors (anon/authenticated) to submit new inquiries
 drop policy if exists "Allow public inquiry inserts" on public.inquiries;
 create policy "Allow public inquiry inserts"
