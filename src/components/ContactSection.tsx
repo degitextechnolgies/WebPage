@@ -55,75 +55,37 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
     setFeedback('')
     onAccentShift('#38BDF8')
 
-    const endpoint =
-      (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
-      'https://formsubmit.co/ajax/degitextechnolgies@gmail.com'
-
     try {
-      if (supabase) {
-        const { error: sbError } = await supabase.from('inquiries').insert([
-          {
-            name: name.trim(),
-            email: email.trim(),
-            phone: phone.trim() || null,
-            category,
-            message: message.trim(),
-          },
-        ])
-        if (sbError) {
-          throw new Error(sbError.message)
-        }
+      if (!supabase) {
+        throw new Error('Supabase is not configured. Restart dev server after adding .env.local.')
+      }
 
-        // Best-effort email notification alongside Supabase persistence
-        fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            phone: phone.trim() || 'Not provided',
-            category,
-            message: message.trim(),
-            _subject: `DEGITEX Inquiry — ${category} from ${name.trim()}`,
-          }),
-        }).catch(() => {})
-      } else {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            phone: phone.trim() || 'Not provided',
-            category,
-            message: message.trim(),
-            _subject: `DEGITEX Inquiry — ${category} from ${name.trim()}`,
-          }),
-        })
+      const { error: sbError } = await supabase.from('inquiries').insert([
+        {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim() || null,
+          category,
+          message: message.trim(),
+        },
+      ])
 
-        if (!res.ok) {
-          throw new Error(`Server responded with ${res.status}`)
-        }
+      if (sbError) {
+        throw new Error(sbError.message)
       }
 
       setStatus('success')
-      setFeedback('Transmission received. DEGITEX will respond shortly.')
+      setFeedback('Request saved to DEGITEX database. We will respond shortly.')
       setName('')
       setEmail('')
       setPhone('')
       setMessage('')
       onAccentShift('#38BDF8')
-    } catch {
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unknown error'
+      console.error('Supabase inquiry insert failed:', msg)
       setStatus('error')
-      setFeedback(
-        'Could not submit right now. You can email degitextechnolgies@gmail.com directly below.'
-      )
+      setFeedback(`Could not save request: ${msg}`)
       onAccentShift('#64748B')
     }
   }
