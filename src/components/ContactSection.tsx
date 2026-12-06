@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, CheckCircle2, AlertCircle, Loader2, Mail } from 'lucide-react'
 import { MagneticButton } from './MagneticButton'
+import { supabase } from '../lib/supabase'
 
 const CATEGORIES = [
   'Software Development',
@@ -59,24 +60,56 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
       'https://formsubmit.co/ajax/degitextechnolgies@gmail.com'
 
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim() || 'Not provided',
-          category,
-          message: message.trim(),
-          _subject: `DEGITEX Inquiry — ${category} from ${name.trim()}`,
-        }),
-      })
+      if (supabase) {
+        const { error: sbError } = await supabase.from('inquiries').insert([
+          {
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim() || null,
+            category,
+            message: message.trim(),
+          },
+        ])
+        if (sbError) {
+          throw new Error(sbError.message)
+        }
 
-      if (!res.ok) {
-        throw new Error(`Server responded with ${res.status}`)
+        // Best-effort email notification alongside Supabase persistence
+        fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim() || 'Not provided',
+            category,
+            message: message.trim(),
+            _subject: `DEGITEX Inquiry — ${category} from ${name.trim()}`,
+          }),
+        }).catch(() => {})
+      } else {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim() || 'Not provided',
+            category,
+            message: message.trim(),
+            _subject: `DEGITEX Inquiry — ${category} from ${name.trim()}`,
+          }),
+        })
+
+        if (!res.ok) {
+          throw new Error(`Server responded with ${res.status}`)
+        }
       }
 
       setStatus('success')
@@ -89,7 +122,7 @@ export function ContactSection({ preselectedCategory, onAccentShift }: ContactSe
     } catch {
       setStatus('error')
       setFeedback(
-        'Could not reach the mail relay right now. You can email degitextechnolgies@gmail.com directly below.'
+        'Could not submit right now. You can email degitextechnolgies@gmail.com directly below.'
       )
       onAccentShift('#64748B')
     }
